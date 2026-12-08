@@ -16,7 +16,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.0"
 app = marimo.App(app_title="xarray-annotated: a worked example")
 
 
@@ -43,7 +43,6 @@ def _(mo):
     This notebook lives in the repository at
     [`examples/notebook.py`](https://github.com/jmarshrossney/xarray-annotated/tree/main/examples).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -70,7 +69,6 @@ def _(mo):
     Throughout, a mass flux written `g m-2 d-1` means grams *of carbon*: a unit string has
     no way to say "grams of carbon" rather than "grams", so the species lives in the prose.
     """)
-    return
 
 
 @app.cell
@@ -117,7 +115,6 @@ def _(mo):
     The data is synthetic but physically plausible: a real diurnal and seasonal
     cycle, a Q10 respiration response, and a saturating light response.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -248,7 +245,6 @@ def _(mo):
     Below, this pipeline is implemented using Python functions.
     In typical fashion, assumptions are stated in docstrings and comments.
     """)
-    return
 
 
 @app.cell
@@ -292,7 +288,6 @@ def _(mo):
 
     We run the pipeline to produce the two products.
     """)
-    return
 
 
 @app.cell
@@ -339,7 +334,6 @@ def _(mo, nee_raw, ppfd, qc, run_pipeline, tair):
     | Weekly GPP | {_gpp.sizes["time"]} weeks from {str(_gpp.time.values[0])[:10]}, mean **{float(_gpp.mean()):.3g}** umol m^-2^ s^-1^ |
     | Satellite comparison | bias **{_cmp["bias"]:+.2f}**, rmse **{_cmp["rmse"]:.2f}** g C m^-2^ d^-1^ |
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -370,7 +364,6 @@ def _(mo):
     These are one-line fixes: convert the temperature at the call site, and anchor
     the weekly resample to Sunday.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -420,7 +413,6 @@ def _(mo, nee_raw, ppfd, qc, run_pipeline_patched, tair):
     | Weekly GPP | {_gpp.sizes["time"]} weeks from {str(_gpp.time.values[0])[:10]}, mean **{float(_gpp.mean()):.3g}** umol m^-2^ s^-1^ |
     | Satellite comparison | bias **{_cmp["bias"]:+.2f}**, rmse **{_cmp["rmse"]:.2f}** g C m^-2^ d^-1^ |
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -432,7 +424,6 @@ def _(mo):
     No errors or warnings.
     LGTM?
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -446,7 +437,6 @@ def _(mo):
     !!! tip
         Hover the :lucide-circle-plus: markers for an explanation of the corresponding annotation.
     """)
-    return
 
 
 @app.cell
@@ -554,7 +544,6 @@ def _(mo):
     10. Both arguments must also be on the same weekly grid, enforced here on the *inputs*.
         The producer says what it does; the consumer says what it needs.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -572,7 +561,6 @@ def _(mo):
 
     Let's run it.
     """)
-    return
 
 
 @app.cell
@@ -610,7 +598,6 @@ def _(
 def _(nee_raw, ppfd, qc, run_pipeline_declared, tair):
     # @raises UnitError
     run_pipeline_declared(nee_raw, qc, tair, ppfd)
-    return
 
 
 @app.cell(hide_code=True)
@@ -635,7 +622,6 @@ def _(mo):
     into the pipeline, not that its factor is right. The factor needs a test of its own,
     or a tool that computes with units; see [Using with pint](tools/pint.md).
     """)
-    return
 
 
 @app.cell
@@ -657,7 +643,6 @@ def _(mo):
 
     With the missing stage inserted, end to end, every stage declaring what it needs:
     """)
-    return
 
 
 @app.cell
@@ -729,7 +714,6 @@ def _(mo, results):
     | Weekly GPP | {_weekly.sizes["time"]} weeks from {str(_weekly.time.values[0])[:10]} (a Sunday), mean **{float(_weekly.mean()):.2f}** g C m^-2^ d^-1^ |
     | Satellite comparison | bias **{_cmp["bias"]:+.2f}**, rmse **{_cmp["rmse"]:.2f}** g C m^-2^ d^-1^ |
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -750,7 +734,6 @@ def _(mo):
     stage needed. They did not check any arithmetic, so the Q10 model and the conversion
     factor still need tests.
     """)
-    return
 
 
 if __name__ == "__main__":
