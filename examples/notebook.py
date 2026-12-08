@@ -6,12 +6,13 @@
 #     "numpy==2.5.1",
 #     "pint==0.25.3",
 #     "xarray==2026.7.0",
-#     "xarray-annotated==0.7.0",
+#     "xarray-annotated>=0.9",
 # ]
 #
-# [tool.uv.sources]
-# xarray-annotated = { path = "..", editable = true }
+# [tool.marimo-md-export]
+# output = "docs/example.md"
 # ///
+# ruff: noqa: B018, E501, F722, F821, F841, RUF001, RUF003, RUF100
 
 import marimo
 
@@ -607,6 +608,7 @@ def _(
 
 @app.cell
 def _(nee_raw, ppfd, qc, run_pipeline_declared, tair):
+    # @raises UnitError
     run_pipeline_declared(nee_raw, qc, tair, ppfd)
     return
 

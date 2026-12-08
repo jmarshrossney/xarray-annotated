@@ -18,11 +18,12 @@ With that out of the way, please feel free to raise an [issue](https://github.co
 ## Development setup
 
 ```sh
-uv sync   # install the package + dev dependencies into .venv
-just      # lint, typecheck, test, build docs
+uv sync          # install the package + dev dependencies into .venv
+uv run just      # lint, typecheck, test, doctest, build docs
 ```
 
-See the `justfile` for individual targets (`just lint`, `just test`, `just test-cov`, ...).
+`uv run just --list` shows the individual recipes (`just lint`, `just test`, `just test-cov`, ...).
+`just docs` builds the site without re-running the worked example; run `just docs-notebooks` first to regenerate `docs/example.md` from `examples/notebook.py`, and `just edit examples/notebook.py` to open it in marimo.
 
 A `.pre-commit-config.yaml` is included to run the same linting (ruff) and type-checking (pyright) steps on every commit.
 Install the hooks with:
