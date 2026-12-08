@@ -3,12 +3,12 @@
 Declares and validates the *frequency* of a DataArray's time axis — a property
 derived from the values of its datetime coordinate rather than carried in its
 metadata, which is why it is a domain of its own rather than a fourth structural
-marker.  Like ``xarray_annotated.schema`` (and unlike ``units``) it only *asserts*:
+marker.  Like `xarray_annotated.schema` (and unlike `units`) it only *asserts*:
 it never converts, resamples, or stamps anything.
 
 A declaration compares on two things: **spacing** (always) and **phase** (the
-``End``/``Begin`` convention, and the anchor where both sides spell one).  So
-``Freq("7D")`` accepts a weekly axis on any weekday, while ``Freq("W-SUN")`` catches
+`End`/`Begin` convention, and the anchor where both sides spell one).  So
+`Freq("7D")` accepts a weekly axis on any weekday, while `Freq("W-SUN")` catches
 the classic resample footgun of a series landing on Wednesdays:
 
     from typing import Annotated
@@ -22,11 +22,11 @@ the classic resample footgun of a series landing on Wednesdays:
     ) -> Annotated[xr.DataArray, Freq("W-SUN")]:
         return x.resample(time="W-SUN").mean()
 
-``Freq("month")`` declares a calendar step on any day, such as monthly means stamped at
-midpoints, and ``Freq("D", gaps_ok=True)`` declares a sampling period on an axis that
+`Freq("month")` declares a calendar step on any day, such as monthly means stamped at
+midpoints, and `Freq("D", gaps_ok=True)` declares a sampling period on an axis that
 may have holes.
 
-``freq_compatible`` is the same comparison with no array in hand, for a build-time
+`freq_compatible` is the same comparison with no array in hand, for a build-time
 check of a producer/consumer edge.
 """
 

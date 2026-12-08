@@ -1,14 +1,14 @@
 """Shared test fixtures.
 
-pint's registry is **process-global**, and ``use_cf_units()`` changes it via a
-side effect of importing ``cf_xarray.units`` (which calls
-``pint.set_application_registry``). To keep the test suite order-independent —
+pint's registry is **process-global**, and `use_cf_units()` changes it via a
+side effect of importing `cf_xarray.units` (which calls
+`pint.set_application_registry`). To keep the test suite order-independent —
 so the plain-pint tests never silently inherit a CF registry left behind by
-``test_cf.py`` — snapshot the full registry state before each test and restore
+`test_cf.py` — snapshot the full registry state before each test and restore
 it afterwards.
 
 Restoring the pint **application** registry is sufficient to also restore
-pint-xarray: its ``default_registry`` is the application-registry proxy, so it
+pint-xarray: its `default_registry` is the application-registry proxy, so it
 follows whatever the application registry currently is.
 """
 

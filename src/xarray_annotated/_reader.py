@@ -40,10 +40,10 @@ from .units import Unit
 
 __all__ = ["Declared", "declaration_from_hint", "declarations_from_signature"]
 
-#: TypedDict qualifiers, which `get_type_hints(..., include_extras=True)` keeps.
 _QUALIFIERS = tuple(
     q for q in (Required, NotRequired, getattr(typing, "ReadOnly", None)) if q
 )
+"""TypedDict qualifiers, which `get_type_hints(..., include_extras=True)` keeps."""
 
 
 @dataclass(frozen=True, slots=True)

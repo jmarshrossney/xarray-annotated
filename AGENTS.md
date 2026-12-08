@@ -1,6 +1,15 @@
 # AGENTS.md
 
-Commands are in the `justfile`.
+Run every check with `uv run just`; `uv run just --list` shows the other recipes.
+
+## Template
+
+The project follows [jmarshrossney/python-package-template](https://github.com/jmarshrossney/python-package-template), recorded in `.copier-answers.yml`; `copier update` pulls in its changes.
+It maintains `template.just`, `dev/notebooks.py`, `.pre-commit-config.yaml` and the workflows, so edits to those conflict on update.
+Project recipes go in `justfile`, which imports `template.just`: a recipe there with a template recipe's name replaces it and stops receiving template changes, as the default recipe (adds `doctest`) and `test-cov` (95% gate) do.
+To add a step without replacing a recipe, redefine its hook in `justfile`: `pre-docs` runs before `docs`, and `pre-release` before `release` tags.
+A setup step every CI job needs goes in `.github/actions/setup/action.yml`; other jobs go in a workflow of their own, not `ci.yml`.
+CI tests the Pythons named by the `Programming Language :: Python :: 3.x` classifiers in `pyproject.toml`: change them there.
 
 ## Deliberate omissions
 
@@ -80,14 +89,17 @@ Units are checked first on both sides, as that fixed order is the reason there i
 - Every `python` fence in `docs/` and the README runs under `tests/test_docs.py`, per page, top to bottom.
   On the line before a fence, mark a fragment with `<!-- docs-test: skip -->` and a deliberate failure with `<!-- docs-test: raises SomeError -->`.
 - ADRs in `docs/adr/` are excluded from the site, so user-facing pages must not link to them.
-- `just docs` reporting a failed notebook cell is expected: `examples/notebook.py` demonstrates a `UnitError` by raising one.
+- `docs/example.md` is exported from `examples/notebook.py` by `just docs-notebooks`, which `just docs` does not run; the docs workflow runs both.
+  The notebook declares its page as `output` under `[tool.marimo-md-export]` in its script metadata, and runs against the working tree in an environment built from that metadata alone.
+  A cell that raises fails the export unless marked `# @raises`: the notebook's `UnitError` cell is marked, and must keep raising.
+  Its `# ruff: noqa:` line replaces per-file ignores; it adds F722 and F821 to the template's set because marimo threads `Annotated` in as a cell argument.
 
 ## Releasing
 
 Every PR merges to `main`; a release is a tag on it, made by the maintainer only.
 
 1. `uv version --bump rc` (`0.10.0.dev1` → `0.10.0rc1`, `0.10.0rc1` → `0.10.0rc2`), or `--bump stable` for a full release, and commit it to `main`.
-2. `just release`, which refuses a dev version, a dirty tree, or a `main` that differs from `origin/main`.
+2. `just release`, which refuses a dev version, a dirty tree, a `main` that differs from `origin/main`, or a stable release with a pre-release runtime dependency.
 3. After a full release, `uv version --bump minor --bump dev` and commit, so a git install of `main` does not report the released version.
    After a pre-release, `main` keeps reporting the rc version until the next bump; that is accepted.
 

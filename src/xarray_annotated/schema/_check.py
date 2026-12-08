@@ -21,20 +21,21 @@ from .._config import resolve_enabled
 from .._errors import ContractError, Kind, Role
 from ._annotations import Coords, Dims, Dtype, SchemaMarker
 
-#: Dtype names meaning any dtype of that kind.  numpy reads each as one dtype, whose
-#: kind is the one meant: `np.dtype("float")` is `float64`, of kind `f`.
 _KIND_NAMES = frozenset(
     {"float", "int", "uint", "complex", "str", "bytes", "datetime64", "timedelta64"}
 )
+"""Dtype names meaning any dtype of that kind.  numpy reads each as one dtype, whose
+kind is the one meant: `np.dtype("float")` is `float64`, of kind `f`.
+"""
 
 
 class SchemaError(ContractError):
     """Raised for a structural mismatch.
 
-    Deliberately **not** a ``ValueError``: a structural mismatch (the *data* fails
+    Deliberately **not** a `ValueError`: a structural mismatch (the *data* fails
     the declaration) is a distinct event from a malformed *declaration* (an
-    unparseable dtype, duplicate dim names), which raises ``ValueError`` from
-    ``assert_valid_schema``. Keeping them on separate hierarchies means catching
+    unparseable dtype, duplicate dim names), which raises `ValueError` from
+    `assert_valid_schema`. Keeping them on separate hierarchies means catching
     one never silently swallows the other.
     """
 
@@ -48,7 +49,7 @@ def assert_valid_schema(marker: SchemaMarker, context: str) -> None:
 
     Args:
         marker: The declared `Dims`, `Coords`, or `Dtype` marker.
-        context: A label for the error message (e.g. ``"f input 'x'"``).
+        context: A label for the error message (e.g. `"f input 'x'"`).
 
     Raises:
         ValueError: If the declaration is malformed.

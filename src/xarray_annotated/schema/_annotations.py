@@ -1,27 +1,27 @@
 """Typed markers declaring a DataArray's structural properties.
 
-The structural counterpart to ``units._annotations``: the properties every
-``DataArray`` possesses regardless of physical units — its dimensions
-(``Dims``), coordinates (``Coords``), and dtype (``Dtype``).  Used inside
-``Annotated`` exactly as ``Unit`` is, and — unlike units — **several at once**:
+The structural counterpart to `units._annotations`: the properties every
+`DataArray` possesses regardless of physical units — its dimensions
+(`Dims`), coordinates (`Coords`), and dtype (`Dtype`).  Used inside
+`Annotated` exactly as `Unit` is, and — unlike units — **several at once**:
 
     Annotated[xr.DataArray, Dims("time", "lat", "lon")]
     Annotated[xr.DataArray, Dims("time", "x"), Dtype("float64")]
 
-The markers are immutable (``__slots__``) and hashable so an annotation carrying
-them stays hashable/cacheable; ``eq``/``repr`` cover all fields, so
-``eval(repr(m)) == m``.
+The markers are immutable (`__slots__`) and hashable so an annotation carrying
+them stays hashable/cacheable; `eq`/`repr` cover all fields, so
+`eval(repr(m)) == m`.
 """
 
 
 class Dims:
     """Declare the expected dimension names of a DataArray.
 
-    ``Dims("time", "lat", "lon")`` declares an array over exactly those dims.
+    `Dims("time", "lat", "lon")` declares an array over exactly those dims.
     By default the *set* of dims must match (extra or missing dims fail) but their
     order is free — xarray operations are order-independent until you drop to
-    numpy.  Pass ``ordered=True`` to also pin the order (e.g. before ``.values``,
-    ``.stack`` or ``apply_ufunc``).
+    numpy.  Pass `ordered=True` to also pin the order (e.g. before `.values`,
+    `.stack` or `apply_ufunc`).
     """
 
     _names: tuple[str, ...]
@@ -60,7 +60,7 @@ class Dims:
 class Coords:
     """Declare coordinate variables a DataArray must carry.
 
-    ``Coords("time", "lat")`` declares that those coordinates are present (as
+    `Coords("time", "lat")` declares that those coordinates are present (as
     *labels*, not merely dims — a dim can exist without coordinate values).
     Extra coordinates are allowed; only the declared ones must be present.
     """
@@ -92,12 +92,12 @@ class Coords:
 class Dtype:
     """Declare the expected dtype of a DataArray.
 
-    ``Dtype("float64")`` means ``float64``, in either byte order, so a marker always
+    `Dtype("float64")` means `float64`, in either byte order, so a marker always
     means what it reads.  A name with no width means any dtype of that kind:
-    ``Dtype("float")`` passes ``float32`` and ``float64``, and ``Dtype("int")`` passes
-    any signed integer, unlike ``np.dtype("float")``, which is ``float64``.  The names
-    are ``float``, ``int``, ``uint``, ``complex``, ``str``, ``bytes``, ``datetime64``
-    and ``timedelta64``.
+    `Dtype("float")` passes `float32` and `float64`, and `Dtype("int")` passes
+    any signed integer, unlike `np.dtype("float")`, which is `float64`.  The names
+    are `float`, `int`, `uint`, `complex`, `str`, `bytes`, `datetime64`
+    and `timedelta64`.
     """
 
     _dtype: str
@@ -123,5 +123,5 @@ class Dtype:
         return hash(self._dtype)
 
 
-#: Any one schema marker.
 SchemaMarker = Dims | Coords | Dtype
+"""Any one schema marker."""

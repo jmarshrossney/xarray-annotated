@@ -1,13 +1,13 @@
 """Structural-property domain for xarray-annotated.
 
 Declares and validates a DataArray's *structural* properties — the ones every
-DataArray possesses regardless of physical units: its dimensions (``Dims``),
-coordinates (``Coords``), and dtype (``Dtype``).  The structural counterpart to
-``xarray_annotated.units``, but simpler: structural validation only *asserts* (it
+DataArray possesses regardless of physical units: its dimensions (`Dims`),
+coordinates (`Coords`), and dtype (`Dtype`).  The structural counterpart to
+`xarray_annotated.units`, but simpler: structural validation only *asserts* (it
 never converts or mutates).
 
-Declare several at once inside ``Annotated`` and apply them with
-``xarray_annotated.check_annotations``:
+Declare several at once inside `Annotated` and apply them with
+`xarray_annotated.check_annotations`:
 
     from typing import Annotated
     import xarray as xr

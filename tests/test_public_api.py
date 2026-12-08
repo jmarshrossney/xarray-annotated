@@ -1,6 +1,6 @@
 """Tests for the shape of the public API surface.
 
-Each domain declares its public names in ``__all__``, and the API reference is
+Each domain declares its public names in `__all__`, and the API reference is
 generated from those modules, so a name that is documented-but-unexported is
 invisible to users while still looking public in the source. These tests guard
 that boundary in both directions: everything promised is importable, and nothing
@@ -67,9 +67,9 @@ def test_introspection_is_not_public(name):
 
 
 class TestInternalHelpersStayInternal:
-    """``check_dims`` / ``check_coords`` / ``check_dtype`` return ``(ok, detail)``
+    """`check_dims` / `check_coords` / `check_dtype` return `(ok, detail)`
     tuples and apply no policy: they are message-building plumbing behind
-    ``check_schema``, not user API, and are named accordingly."""
+    `check_schema`, not user API, and are named accordingly."""
 
     @pytest.mark.parametrize("name", ["check_dims", "check_coords", "check_dtype"])
     def test_not_reachable_from_the_domain(self, name):
@@ -117,7 +117,7 @@ class TestMarkersAtRoot:
 class TestNoGlobalBehaviourConfig:
     """Behaviour is declared in the signature; the only global is the switch.
 
-    A per-domain ``set_policy`` or a per-axis environment variable would let a process
+    A per-domain `set_policy` or a per-axis environment variable would let a process
     loosen checks with nothing at the definition site to show it.
     """
 
@@ -142,7 +142,7 @@ class TestNoGlobalBehaviourConfig:
 def test_integrations_are_never_imported():
     """The jaxtyping/beartype support must stay structural, not a dependency.
 
-    ``_is_dataarray_type`` duck-types on an ``array_type`` attribute precisely so the
+    `_is_dataarray_type` duck-types on an `array_type` attribute precisely so the
     package never imports jaxtyping. A stray import would turn an optional composition
     into a hard requirement, which no existing test would notice — the dev environment
     has both installed. Checked in a subprocess so this test's own imports don't mask it.

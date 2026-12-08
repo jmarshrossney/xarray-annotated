@@ -4,8 +4,6 @@ from typing import Any, Literal
 
 type Role = Literal["input", "output"]
 
-#: Why a check failed, or two declarations conflict.  Public API: a value is added
-#: only with a new way to fail, and never renamed.
 type Kind = Literal[
     "unit_missing",
     "unit_too_long",
@@ -26,6 +24,10 @@ type Kind = Literal[
     "record_class",
     "record_field_missing",
 ]
+"""Why a check failed, or two declarations conflict.
+
+Public API: a value is added only with a new way to fail, and never renamed.
+"""
 
 
 class ContractError(Exception):

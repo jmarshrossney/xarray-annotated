@@ -1,6 +1,6 @@
-"""Tests specific to ``check_annotations``: facet ordering, prefixed keywords, the switch.
+"""Tests specific to `check_annotations`: facet ordering, prefixed keywords, the switch.
 
-Per-domain behaviour under ``check_annotations`` is covered in each domain's test module;
+Per-domain behaviour under `check_annotations` is covered in each domain's test module;
 this one pins what only the unified decorator can get right — that units are
 applied *before* structure and frequency on both sides of the call — and the
 surface that is new with it.

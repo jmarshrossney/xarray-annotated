@@ -1,5 +1,6 @@
+# `just bump` keeps this in step with the uv-pre-commit rev.
 [build-system]
-requires = ["uv_build>=0.11.17,<0.12.0"]
+requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
 
 [project]
@@ -7,7 +8,7 @@ name = "xarray-annotated"
 version = "0.9.0rc2"
 description = "Run-time validation of xarray DataArray structure, units and frequency, declared via typing.Annotated"
 authors = [
-    { name = "jmarshrossney", email = "17361029+jmarshrossney@users.noreply.github.com" }
+    { name = "Joe Marsh Rossney", email = "17361029+jmarshrossney@users.noreply.github.com" }
 ]
 readme = "README.md"
 license = "MIT"
@@ -23,9 +24,11 @@ keywords = ["xarray", "pint", "units", "validation", "annotations"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
+  # CI tests exactly the Pythons listed here.
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Scientific/Engineering",
 ]
 
@@ -37,18 +40,19 @@ Homepage = "https://jmarshrossney.github.io/xarray-annotated"
 Repository = "https://github.com/jmarshrossney/xarray-annotated"
 Documentation = "https://jmarshrossney.github.io/xarray-annotated"
 
+# Floors, not pins: raise one only for a feature you need, never past `exclude-newer`.
 [dependency-groups]
 dev = [
     "xarray-annotated[cf]",
     "cftime>=1.6",
-    "coverage>=7.13.5",
-    "pyright>=1.1.409",
-    "pytest>=9.0.2",
-    "pytest-cov>=7.1.0",
-    "ruff>=0.15.4",
-    "rust-just>=1.46.0",
-    "pre-commit>=4.6.0",
+    # For `marimo check`; notebooks declare their own dependencies.
+    "marimo>=0.23.16",
+    "pre-commit>=4.6.1",
+    "pyright>=1.1.411",
+    "ruff>=0.16.1",
+    "rust-just>=1.57.0",
     {include-group = "docs"},
+    {include-group = "test"},
     {include-group = "integrations"},
 ]
 # Third-party libraries xarray-annotated *composes with* but never imports.
@@ -60,11 +64,17 @@ integrations = [
     "netcdf4>=1.7.5.1.post1",
 ]
 docs = [
-    "marimo>=0.23.11",
-    "marimo-md-export>=0.7.0",
     "mkdocstrings-python>=2.0.5",
-    "zensical>=0.0.46",
+    "zensical>=0.0.52",
 ]
+test = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+]
+
+# The import name, which uv_build would otherwise derive from `name`.
+[tool.uv.build-backend]
+module-name = "xarray_annotated"
 
 [tool.pytest]
 testpaths = ["tests"]
@@ -72,15 +82,13 @@ testpaths = ["tests"]
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-include = ["src/", "tests/"]
+include = ["src/", "tests/", "dev/"]
 
 [tool.ruff]
 line-length = 88
-indent-width = 4
-target-version = "py312"
 
 [tool.ruff.lint]
-# Ruff broadened its default rule set in 0.16, so always select explicitly:
+# Explicit, so a ruff upgrade cannot change which rules apply.
 select = [
     "E",   # pycodestyle errors
     "D",   # pydocstyle
@@ -95,45 +103,20 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# Exempt tests from docstring requirements. B008 (function call in an argument
-# default) is exempted because several tests exist precisely to check that a
-# parameter left at its default is still converted/validated -- the call in the
-# default is the fixture under test, not an oversight.
-"tests/**" = ["B008", "D", "E501"]
-# marimo threads `Annotated` in as a cell argument, so ruff can't resolve it to
-# `typing.Annotated` and misreads the unit strings in the metadata as forward
-# references (F821 "undefined name" / F722 "syntax error in forward annotation").
-# The rest are generic to marimo notebooks, which are generated dataflow
-# descriptions rather than hand-written modules:
-#   B018    a bare trailing expression IS the cell's output mechanism.
-#   E501    long prose/URLs inside mo.md() cannot be rewrapped by ruff format,
-#           and a `# noqa` after the closing quotes flip-flops forever
-#           (marimo strips the two spaces, ruff format restores them).
-#   D100    notebooks are not modules and have no module docstring.
-#   D103    cell functions are machine-generated and undocumented.
-#   F841    exploratory cells leave unused variables around.
-#   RUF001  prose contains en dashes; RUF003 contains Greek letters.
-"examples/**" = [
-    "B018",
-    "D100",
-    "D103",
-    "E501",
-    "F722",
-    "F821",
-    "F841",
-    "RUF001",
-    "RUF003",
-    # Pre-emptive, and only active if "PL" is ever added to select above:
-    #   PLR1711 ruff deletes the bare `return` that ends every cell and
-    #           `marimo check --fix` re-adds it -- an infinite flip-flop.
-    #   PLC0415 notebook imports live inside cells by design.
-    "PLR1711",
-    "PLC0415",
-]
+# Docstrings are required in the package only.
+"!src/**" = ["D"]
+# B008 (function call in an argument default) is exempted because several tests
+# exist precisely to check that a parameter left at its default is still
+# converted/validated -- the call in the default is the fixture under test, not
+# an oversight.
+"tests/**" = ["B008", "E501"]
+# Notebooks exempt themselves with a `# ruff: noqa:` line; dev/notebooks.py explains it.
+# examples/notebook.py adds F722 and F821: marimo threads `Annotated` in as a
+# cell argument, so ruff misreads the unit strings as forward references.
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [tool.uv]
+# A same-day release cannot break `uv sync`; every floor above must predate the cutoff.
 exclude-newer = "1 week"
-exclude-newer-package = { marimo-md-export = false }
