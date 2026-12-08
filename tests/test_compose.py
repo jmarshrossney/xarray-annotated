@@ -1,4 +1,4 @@
-"""Tests for composing multiple facets under one ``@check_annotations``.
+"""Tests for composing multiple facets under one `@check_annotations`.
 
 1. Several structural markers on one hint.
 2. Units alongside structure — units converts the input first, schema validates
@@ -7,7 +7,7 @@
 3. All three domains on one hint: each reads only its own markers, so one hint
    can declare a unit, a structure, and a frequency at once.
 
-The markers of every domain coexist in one ``Annotated``, and each domain reads only
+The markers of every domain coexist in one `Annotated`, and each domain reads only
 its own.
 """
 
@@ -28,8 +28,8 @@ from xarray_annotated.units import Unit, UnitError
 def _da(dims=("time", "x"), dtype="float64", coords=(), unit=None, fill=0.0):
     """Build a DataArray with dims/dtype/coords and an optional units attr.
 
-    ``fill`` sets the constant array value so multiplicative unit conversions are
-    observable (zeros would hide a ``hPa`` -> ``Pa`` conversion).
+    `fill` sets the constant array value so multiplicative unit conversions are
+    observable (zeros would hide a `hPa` -> `Pa` conversion).
     """
     shape = tuple(range(2, 2 + len(dims)))
     arr = np.full(shape, fill, dtype=dtype)
@@ -42,13 +42,16 @@ def _da(dims=("time", "x"), dtype="float64", coords=(), unit=None, fill=0.0):
     return da
 
 
-#: One hint declaring all three facets at once, aliased so the same declaration can be
-#: reused for a parameter and a return.
 Weekly = Annotated[xr.DataArray, Unit("degC"), Dims("time"), Freq("7D")]
+"""One hint declaring all three facets at once.
+
+Aliased so the same declaration can be reused for a parameter and a return.
+"""
+
 WeeklySun = Annotated[xr.DataArray, Unit("degC"), Dims("time"), Freq("W-SUN")]
 
-#: The lazy counterpart, which `get_type_hints` hands back unresolved.
 type LazyWeekly = Annotated[xr.DataArray, Unit("degC"), Dims("time"), Freq("7D")]
+"""The lazy counterpart, which `get_type_hints` hands back unresolved."""
 
 
 def _timeseries(freq="7D", periods=5, unit=None, fill=0.0):
@@ -179,7 +182,7 @@ class TestComposeDecorators:
 
 
 class TestComposeAllThreeDomains:
-    """One hint, three declarations: ``Unit`` + ``Dims`` + ``Freq``."""
+    """One hint, three declarations: `Unit` + `Dims` + `Freq`."""
 
     def test_every_domain_honours_its_own_marker(self):
         @xra.check_annotations

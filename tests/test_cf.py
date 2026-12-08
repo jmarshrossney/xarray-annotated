@@ -1,4 +1,4 @@
-"""Tests for the CF/UDUNITS registry path (``use_cf_units()``), needs the ``[cf]`` extra."""
+"""Tests for the CF/UDUNITS registry path (`use_cf_units()`), needs the `[cf]` extra."""
 
 import subprocess
 import sys
@@ -33,7 +33,7 @@ def _cf_registry():
     """Activate the CF registry for each test in this module.
 
     Cleanup (restoring the process-global registry) is handled by the autouse
-    ``_isolate_registry`` fixture in ``conftest.py``, which snapshots and
+    `_isolate_registry` fixture in `conftest.py`, which snapshots and
     restores the full registry state around every test.
     """
     units.use_cf_units()
@@ -97,7 +97,7 @@ class TestUseCfUnitsHint:
 def test_use_cf_units_hides_cf_xarray_matplotlib_warning():
     """No warning about matplotlib, which we neither depend on nor use.
 
-    It fires only on the first import of ``cf_xarray.units``, and only without
+    It fires only on the first import of `cf_xarray.units`, and only without
     matplotlib, hence a subprocess with matplotlib blocked.
     """
     code = (

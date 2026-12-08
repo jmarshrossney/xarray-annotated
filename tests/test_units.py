@@ -1,6 +1,6 @@
 """Tests for unit declarations and runtime unit validation (plain-pint registry).
 
-CF/UDUNITS-only cases live in ``test_cf.py``.
+CF/UDUNITS-only cases live in `test_cf.py`.
 """
 
 import pickle
@@ -233,8 +233,8 @@ class TestCheckUnitsReturnsItsInput:
     def test_coordinate_unit_spellings_are_not_rewritten(self):
         """The round-trip used to canonicalise *coordinate* attrs in passing.
 
-        ``dequantify`` writes pint's long form for every quantified variable, so
-        a ``"m"`` coordinate came back as ``"meter"`` on a call that was only
+        `dequantify` writes pint's long form for every quantified variable, so
+        a `"m"` coordinate came back as `"meter"` on a call that was only
         ever about the data variable's own unit.
         """
         da = _da([[1.0]], unit="pascal")
@@ -254,11 +254,11 @@ def _quantified(values, unit):
 
 
 class TestCheckUnitsQuantified:
-    """A quantified input carries its unit in the data, not in ``attrs``.
+    """A quantified input carries its unit in the data, not in `attrs`.
 
-    ``quantify()`` *moves* the label off ``attrs`` and into a ``pint.Quantity``,
-    so such an array has empty ``attrs`` and is invisible to any check that only
-    reads ``attrs["units"]``.
+    `quantify()` *moves* the label off `attrs` and into a `pint.Quantity`,
+    so such an array has empty `attrs` and is invisible to any check that only
+    reads `attrs["units"]`.
     """
 
     def test_quantified_input_is_converted_and_stays_quantified(self):
@@ -310,11 +310,11 @@ class TestCheckUnitsQuantified:
             units.check_units(_quantified([[1.0]], "degC"), "kg", "p")
 
     def test_pint_label_wins_over_stale_attrs(self):
-        """A leftover ``attrs`` label must not be preferred over the Quantity.
+        """A leftover `attrs` label must not be preferred over the Quantity.
 
-        Reading ``attrs`` first is not merely wrong-in-principle here: pint
-        refuses to reconcile the two, so ``quantify()`` raises ``Cannot attach
-        units`` and the whole call dies. The Quantity is also the only one of
+        Reading `attrs` first is not merely wrong-in-principle here: pint
+        refuses to reconcile the two, so `quantify()` raises `Cannot attach
+        units` and the whole call dies. The Quantity is also the only one of
         the two that cannot have gone stale.
         """
         da = _quantified([[1.0]], "hPa")

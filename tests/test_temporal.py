@@ -102,8 +102,6 @@ class TestFreqMarker:
 # Marker-vs-marker compatibility (no array in hand)
 # ---------------------------------------------------------------------------
 
-#: The frequency model, as a table: (a, b, compatible?).  Spacing is always compared;
-#: phase only where both declarations determine it.
 COMPATIBILITY_TABLE = [
     (Freq("7D"), Freq("W-WED"), True),  # same spacing; "7D" pins no anchor
     (Freq("7D"), Freq("W-SUN"), True),
@@ -141,6 +139,9 @@ COMPATIBILITY_TABLE = [
     (Freq("ME", gaps_ok=True), Freq("MS"), False),
     (Freq("month", gaps_ok=True), Freq("ME"), True),
 ]
+"""The frequency model, as a table: (a, b, compatible?).  Spacing is always compared;
+phase only where both declarations determine it.
+"""
 
 
 def test_the_spelling_alone_says_whether_an_anchor_matters():

@@ -10,9 +10,9 @@ __all__ = ["Unit"]
 class Unit:
     """Typed marker declaring the expected unit of a DataArray.
 
-    Inside ``Annotated`` it is self-identifying and independent of metadata
+    Inside `Annotated` it is self-identifying and independent of metadata
     ordering, so it composes cleanly with schema markers, descriptions and other
-    ``Annotated``-based tooling:
+    `Annotated`-based tooling:
 
         Annotated[xr.DataArray, Unit("degC"), SomeOtherMarker(...)]
 

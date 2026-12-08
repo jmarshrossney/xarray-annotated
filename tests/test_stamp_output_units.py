@@ -1,4 +1,4 @@
-"""Tests for ``stamp_output_units``, which states declared output units."""
+"""Tests for `stamp_output_units`, which states declared output units."""
 
 import asyncio
 import logging

@@ -55,9 +55,10 @@ from .units._check import _check_output_unit
 
 __all__ = ["check_annotations"]
 
-#: Set on every function `check_annotations` wraps, so `stamp_output_units` placed
-#: above it, where it would run after the checks, is refused.
 _CHECKED = "_xarray_annotated_checked"
+"""Set on every function `check_annotations` wraps, so `stamp_output_units` placed
+above it, where it would run after the checks, is refused.
+"""
 
 
 def _nested_hints(hint: Any, seen: set[Any]) -> list[Any]:

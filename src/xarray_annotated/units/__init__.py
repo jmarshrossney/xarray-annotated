@@ -1,6 +1,6 @@
 """Public API for the units domain of xarray-annotated.
 
-Run-time validation of pint/CF units declared via ``typing.Annotated`` on xarray
+Run-time validation of pint/CF units declared via `typing.Annotated` on xarray
 DataArrays.
 """
 

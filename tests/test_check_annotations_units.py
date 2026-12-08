@@ -1,4 +1,4 @@
-"""Tests for ``check_annotations`` over unit declarations (plain-pint registry)."""
+"""Tests for `check_annotations` over unit declarations (plain-pint registry)."""
 
 import re
 import typing
@@ -241,13 +241,13 @@ class TestOutputs:
     """A returned array must already match its declaration.
 
     Its author controls what it returns, so a mismatch is a bug: nothing is converted
-    or labelled on the author's behalf.  ``attrs`` are inert under arithmetic, so a
+    or labelled on the author's behalf.  `attrs` are inert under arithmetic, so a
     body that changes the unit has to state the new one.
     """
 
     @staticmethod
     def _returning(label):
-        """A function whose return carries ``label`` while declaring 'Pa'."""
+        """A function whose return carries `label` while declaring 'Pa'."""
 
         @xra.check_annotations
         def f() -> Annotated[xr.DataArray, Unit("Pa")]:
@@ -539,7 +539,7 @@ class TestOutputs:
 
 
 class TestCheckOutputUnitsPrimitive:
-    """``check_output_units`` is public; it must behave standalone."""
+    """`check_output_units` is public; it must behave standalone."""
 
     def test_returns_the_same_object(self):
         da = _da([[1.0]], unit="pascal")

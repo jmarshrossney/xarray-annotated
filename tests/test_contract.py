@@ -392,7 +392,6 @@ def _time_by_x():
     return xr.DataArray(np.ones((4, 2)), dims=("time", "x"), coords={"time": times})
 
 
-#: (value, marker, kind, found), one or more per kind a violation can have.
 VIOLATIONS = {
     "unit-missing": (_array().drop_attrs(), Unit("Pa"), "unit_missing", None),
     "unit-too-long": (_array(unit="x" * 300), Unit("Pa"), "unit_too_long", None),
@@ -434,8 +433,8 @@ VIOLATIONS = {
     ),
     "freq-phase": (_wednesdays(), Freq("W-SUN"), "freq_phase", None),
 }
+"""(value, marker, kind, found), one or more per kind a violation can have."""
 
-#: (a, b, kind), one or more per kind a conflict can have.
 CONFLICTS = {
     "unit-different": (Unit("Pa"), Unit("hPa"), "unit_different"),
     "unit-incompatible": (Unit("Pa"), Unit("K"), "unit_incompatible"),
@@ -449,11 +448,12 @@ CONFLICTS = {
     "dtype-width": (Dtype("float64"), Dtype("float32"), "dtype_width"),
     "freq-mismatch": (Freq("h"), Freq("D"), "freq_mismatch"),
 }
+"""(a, b, kind), one or more per kind a conflict can have."""
 
 _SLOTS = {Unit: "unit", Dims: "dims", Coords: "coords", Dtype: "dtype", Freq: "freq"}
 
-#: Kinds only `check_annotations` raises, tested in `TestErrorFields`.
 _RECORD_KINDS = {"record_class", "record_field_missing"}
+"""Kinds only `check_annotations` raises, tested in `TestErrorFields`."""
 
 
 def _violation_of(value, marker):

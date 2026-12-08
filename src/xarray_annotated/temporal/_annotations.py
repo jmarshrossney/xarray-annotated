@@ -1,20 +1,20 @@
 """The `Freq` marker declaring a DataArray's temporal frequency.
 
-The temporal counterpart to ``schema._annotations``: where the schema markers
-declare properties an array *carries* (its dims, coords, dtype), ``Freq`` declares
+The temporal counterpart to `schema._annotations`: where the schema markers
+declare properties an array *carries* (its dims, coords, dtype), `Freq` declares
 a property derived from the *values* of its datetime coordinate — the spacing (and
 phase) of its time axis:
 
     Annotated[xr.DataArray, Unit("degC"), Freq("W-SUN")]
 
 The declared string is kept **verbatim**: pandas silently defaults the anchor a user
-did not spell (``"W"`` normalises to ``"W-SUN"``), so the raw spelling is the only
-place the *anchoredness* of a declaration survives.  See ``_check`` for how it is
+did not spell (`"W"` normalises to `"W-SUN"`), so the raw spelling is the only
+place the *anchoredness* of a declaration survives.  See `_check` for how it is
 compared.
 
-The markers are immutable (``__slots__``)
-and hashable so an annotation carrying them stays hashable; ``eq``/``repr`` cover all
-fields, so ``eval(repr(m)) == m``.
+The markers are immutable (`__slots__`)
+and hashable so an annotation carrying them stays hashable; `eq`/`repr` cover all
+fields, so `eval(repr(m)) == m`.
 """
 
 import re

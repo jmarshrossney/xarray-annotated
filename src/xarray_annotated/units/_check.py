@@ -22,15 +22,16 @@ from ._registry import _cf_hint, _label_format, get_registry
 
 _log = logging.getLogger("xarray_annotated.units")
 
-#: Upper bound on the length of a unit string we are willing to hand to pint's
-#: parser. Real units are short (``"umol m-2 s-1"`` is 12 chars); anything far
-#: longer is not a unit. pint's parser is not hardened against adversarial input
-#: and can hang on pathological strings (e.g. a single very long token), so an
-#: over-long ``units`` attribute read from an untrusted file must be refused
-#: *before* it reaches the parser rather than after. This does not defend against
-#: every DoS input pint accepts (a short string can still be pathological, e.g.
-#: nested numeric exponentiation), only the length-driven class.
 _MAX_UNIT_LEN = 256
+"""Upper bound on the length of a unit string we are willing to hand to pint's
+parser. Real units are short (`"umol m-2 s-1"` is 12 chars); anything far
+longer is not a unit. pint's parser is not hardened against adversarial input
+and can hang on pathological strings (e.g. a single very long token), so an
+over-long `units` attribute read from an untrusted file must be refused
+*before* it reaches the parser rather than after. This does not defend against
+every DoS input pint accepts (a short string can still be pathological, e.g.
+nested numeric exponentiation), only the length-driven class.
+"""
 
 _ATTACH_UNIT = (
     "Attach the unit where the data enters the pipeline (`.assign_attrs(units=...)`)."
@@ -57,13 +58,13 @@ _STAMP_UNIT = (
 class UnitError(ContractError):
     """Raised for a unit that does not match its declaration, or cannot be checked.
 
-    Deliberately **not** a ``ValueError``: a mismatch (the *data* fails the declaration)
+    Deliberately **not** a `ValueError`: a mismatch (the *data* fails the declaration)
     is a distinct event from a malformed *declaration* (an unrecognised unit string),
-    which raises ``ValueError`` from ``assert_valid_unit``.  Keeping them on separate
+    which raises `ValueError` from `assert_valid_unit`.  Keeping them on separate
     hierarchies means catching one never silently swallows the other.
 
-    Nor is it a ``pint.DimensionalityError``, which is a ``TypeError``.  Where units
-    cannot convert, the pint error is the ``__cause__``.  A pickle drops that, as when
+    Nor is it a `pint.DimensionalityError`, which is a `TypeError`.  Where units
+    cannot convert, the pint error is the `__cause__`.  A pickle drops that, as when
     crossing a dask process boundary, so the message carries the units and their
     dimensionalities.
     """

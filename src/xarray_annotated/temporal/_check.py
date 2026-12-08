@@ -61,16 +61,16 @@ from ._annotations import _ANY_DAY, Freq
 
 _NANOS_PER_DAY = 86_400_000_000_000
 
-#: pandas weekday suffixes, indexed by `dayofweek`.
 _WEEKDAYS = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+"""pandas weekday suffixes, indexed by `dayofweek`."""
 
 
 class FreqError(ContractError):
     """Raised for a frequency mismatch.
 
-    Deliberately **not** a ``ValueError``: a mismatch (the *data* fails the
+    Deliberately **not** a `ValueError`: a mismatch (the *data* fails the
     declaration) is a distinct event from a malformed *declaration* (an unparseable
-    offset string), which raises ``ValueError`` from ``assert_valid_freq``.  Keeping
+    offset string), which raises `ValueError` from `assert_valid_freq`.  Keeping
     them on separate hierarchies means catching one never silently swallows the other.
     """
 
@@ -81,14 +81,14 @@ def assert_valid_freq(marker: Freq, context: str) -> None:
     Used at decoration time to fail fast on a malformed declaration (an unparseable
     offset string, an empty dim name) rather than only when the decorated function
     first runs.  pandas' own message is kept — it is the one that explains that the
-    legacy aliases ``"M"`` and ``"H"`` are now spelled ``"ME"`` and ``"h"``.
+    legacy aliases `"M"` and `"H"` are now spelled `"ME"` and `"h"`.
 
-    ``gaps_ok`` needs a positive step to take multiples of, so it is refused on business
+    `gaps_ok` needs a positive step to take multiples of, so it is refused on business
     days and custom offsets, which would otherwise pass unchecked.
 
     Args:
         marker: The declared `Freq`.
-        context: A label for the error message (e.g. ``"f input 'x'"``).
+        context: A label for the error message (e.g. `"f input 'x'"`).
 
     Raises:
         ValueError: If the declaration is malformed.

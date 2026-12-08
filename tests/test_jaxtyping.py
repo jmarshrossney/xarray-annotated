@@ -1,19 +1,19 @@
 """Tests for composing declarations with jaxtyping array types.
 
-jaxtyping's ``Float[xr.DataArray, "time x"]`` is an ordinary class with a custom
-``__instancecheck__``, not an ``Annotated`` competitor: it occupies the *base-type*
-slot, so ``Annotated[Float[xr.DataArray, "time x"], Unit("Pa")]`` is a legal hint that
+jaxtyping's `Float[xr.DataArray, "time x"]` is an ordinary class with a custom
+`__instancecheck__`, not an `Annotated` competitor: it occupies the *base-type*
+slot, so `Annotated[Float[xr.DataArray, "time x"], Unit("Pa")]` is a legal hint that
 both sides read. The only thing that made this not work was
-``_is_dataarray_type``, which required ``tp is xr.DataArray`` and so silently
+`_is_dataarray_type`, which required `tp is xr.DataArray` and so silently
 dropped every declaration behind a jaxtyping base type.
 
-The check is duck-typed on an ``array_type`` attribute — jaxtyping is never
+The check is duck-typed on an `array_type` attribute — jaxtyping is never
 imported by the package, only by these tests, which skip when it is absent.
 
 Note jaxtyping's dim *names* are positional **size symbols**, not xarray dim names:
-``Float[xr.DataArray, "time x"]`` happily accepts an array whose dims are
-``("foo", "bar")``. ``Dims`` and jaxtyping are complementary, not redundant, and
-``test_jaxtyping_ignores_dim_names`` pins that.
+`Float[xr.DataArray, "time x"]` happily accepts an array whose dims are
+`("foo", "bar")`. `Dims` and jaxtyping are complementary, not redundant, and
+`test_jaxtyping_ignores_dim_names` pins that.
 """
 
 from typing import Annotated
@@ -32,12 +32,13 @@ jaxtyping = pytest.importorskip("jaxtyping")
 
 Float = jaxtyping.Float
 
-#: The jaxtyping base type, aliased at module level rather than spelled inline in the
-#: annotations below.  Its shape argument is a *string*, which pyright reads as a
-#: forward reference when it appears inside an annotation ("time is not defined");
-#: binding it here puts the subscript in expression position, where it type-checks
-#: cleanly.  Purely a static-analysis accommodation — the runtime object is identical.
 FloatDA = Float[xr.DataArray, "time x"]
+"""The jaxtyping base type, aliased at module level rather than spelled inline in the
+annotations below.  Its shape argument is a *string*, which pyright reads as a
+forward reference when it appears inside an annotation ("time is not defined");
+binding it here puts the subscript in expression position, where it type-checks
+cleanly.  Purely a static-analysis accommodation — the runtime object is identical.
+"""
 
 type FloatAlias = FloatDA
 type PascalAlias = Annotated[FloatDA, Unit("Pa")]
@@ -68,7 +69,7 @@ class TestIsDataArrayType:
         assert not _is_dataarray_type(str)
 
     def test_array_type_attribute_is_not_a_type(self):
-        """A stray ``array_type`` attribute must not be mistaken for a wrapper."""
+        """A stray `array_type` attribute must not be mistaken for a wrapper."""
 
         class Decoy:
             array_type = "xr.DataArray"
@@ -161,11 +162,11 @@ class TestDecorators:
 
 
 class TestFullStack:
-    """The stack documented in ``docs/tools/jaxtyping.md``, pinned end to end.
+    """The stack documented in `docs/tools/jaxtyping.md`, pinned end to end.
 
-    ``jaxtyped`` must be **outermost** so it sees the original call, before
-    ``check_annotations`` has touched anything; the size-symbol binding it provides is
-    what makes ``"time x"`` mean *the same sizes across arguments*.
+    `jaxtyped` must be **outermost** so it sees the original call, before
+    `check_annotations` has touched anything; the size-symbol binding it provides is
+    what makes `"time x"` mean *the same sizes across arguments*.
     """
 
     @staticmethod
@@ -201,7 +202,7 @@ class TestFullStack:
 
 
 class TestWriterRoundTrip:
-    """``annotate`` takes a ``base``, so a jaxtyping base type survives a rewrite."""
+    """`annotate` takes a `base`, so a jaxtyping base type survives a rewrite."""
 
     def test_round_trip_preserves_jaxtyping_base(self):
         base = Float[xr.DataArray, "time x"]

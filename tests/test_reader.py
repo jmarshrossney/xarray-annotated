@@ -1,11 +1,11 @@
-"""Tests for the unified ``declarations_from_signature`` reader.
+"""Tests for the unified `declarations_from_signature` reader.
 
-The all-facets reader is the read-side counterpart to ``annotate``: where the
-writer turns facet values into an ``Annotated`` hint, this turns a whole signature
-back into one homogeneous ``Declared`` value per declared DataArray.  The tests
-below pin the uniform shape (one marker, or ``None``, per facet slot), the
-inherited ``TypedDict`` / dataclass / single-return handling, and the exact
-round-trip with ``annotate`` that is the reader's whole point.
+The all-facets reader is the read-side counterpart to `annotate`: where the
+writer turns facet values into an `Annotated` hint, this turns a whole signature
+back into one homogeneous `Declared` value per declared DataArray.  The tests
+below pin the uniform shape (one marker, or `None`, per facet slot), the
+inherited `TypedDict` / dataclass / single-return handling, and the exact
+round-trip with `annotate` that is the reader's whole point.
 """
 
 import sys
@@ -34,7 +34,7 @@ from xarray_annotated.units import (
 
 
 def _return_hint(hint):
-    """A zero-arg function whose *return* annotation is ``hint``."""
+    """A zero-arg function whose *return* annotation is `hint`."""
 
     def fn(): ...
 
@@ -299,7 +299,7 @@ DUPLICATES = [
 
 
 class TestOneMarkerPerFacet:
-    """A hint declares each facet at most once, so ``Declared`` loses nothing."""
+    """A hint declares each facet at most once, so `Declared` loses nothing."""
 
     @pytest.mark.parametrize(("markers", "kind"), DUPLICATES)
     def test_hint_reader_rejects_a_duplicate(self, markers, kind):

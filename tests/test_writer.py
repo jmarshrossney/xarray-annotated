@@ -1,9 +1,9 @@
-"""Tests for the top-level ``annotate`` declaration writer.
+"""Tests for the top-level `annotate` declaration writer.
 
-``annotate`` is the inverse of ``declarations_from_signature``: what it writes
+`annotate` is the inverse of `declarations_from_signature`: what it writes
 onto a function's annotations must read back identically.  The round-trip tests
 below assert exactly that, which is the writer's whole contract (it lets a codegen
-path stamp a contract onto a generated function and have ``check_annotations`` pick it
+path stamp a contract onto a generated function and have `check_annotations` pick it
 up unchanged).
 """
 
@@ -18,7 +18,7 @@ from xarray_annotated.units import Unit
 
 
 def _return_hint(hint):
-    """A zero-arg function whose *return* annotation is ``hint``."""
+    """A zero-arg function whose *return* annotation is `hint`."""
 
     def fn(): ...
 
